@@ -25,5 +25,15 @@ gpu_mem_1024=100
 # fixes rpi (3B, 3B+, 3A+, 4B and Zero W) ttyAMA0 serial console
 dtoverlay=miniuart-bt
 
+# config used by the adafruit-pitft-helper script
+hdmi_force_hotplug=1                                                  
+dtparam=spi=on
+dtparam=i2c1=on
+dtparam=i2c_arm=on
+dtoverlay=mipi-dbi-spi,spi0-0,speed=40000000
+dtparam=compatible=adafruit_st7789_drm\0panel-mipi-dbi-spi
+dtparam=width=320,height=240
+dtparam=dc-gpio=25,backlight-gpio=22,drm
+
 # enable autoprobing of Bluetooth driver without need of hciattach/btattach
 dtoverlay=krnbt=on
